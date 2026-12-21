@@ -88,8 +88,8 @@ check() { # check <png> <label> <min-colors>
     dims=$(identify -format "%wx%h" "$1" 2>/dev/null)
     colors=$(convert "$1" -format %k info:- 2>/dev/null)
     echo "  $2: ${dims:-none} ${colors:-0} colors"
-    if [ "${dims:-}" != "320x239" ] || [ "${colors:-0}" -lt "$3" ]; then
-        echo "  $2 FAILED (want 320x239 and >= $3 colors)"
+    if [ "${dims:-}" != "320x240" ] || [ "${colors:-0}" -lt "$3" ]; then
+        echo "  $2 FAILED (want 320x240 and >= $3 colors)"
         # A dead emulator, a blank frame and a refused connection all land on
         # "none" above, so say which of the three this was.
         echo "    last curl exit: ${GRABRC:-none}"
