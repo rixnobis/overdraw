@@ -84,6 +84,11 @@ make verify                              # host-side level check
 ./verify.sh                              # everything, including on-console
 ```
 
+clangd works without setting anything up: `compile_flags.txt` and `.clangd` have the flags. It needs the submodules,
+`mipsel-none-elf-g++` on `PATH` (a link to `mipsel-linux-gnu-g++` with that name will do),
+and an editor that passes `--query-driver=**/mipsel-*-g*` to clangd, as `.vscode/` does.
+Run `make solutions.inc` once first: it holds what the solver found.
+
 ## How the levels are checked
 
 `solver.cpp` builds natively and links the *same* `overdraw.cpp`, `walk.cpp`

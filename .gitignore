@@ -5,3 +5,4 @@
 *.ps-exe
 solver
 solutions.inc
+.cache/
