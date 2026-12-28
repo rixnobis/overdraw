@@ -30,6 +30,12 @@ include $(PSYQO_ROOT)/psyqo/psyqo.mk
 # console binary does, so a level cannot be solvable here and unsolvable there.
 HOST_CXX ?= g++
 
+# What the solver found, for the attract version and the self-test.
+solutions.inc: solver
+	./solver --emit $@
+
+main.o main.dep: solutions.inc
+
 solver: solver.cpp overdraw.cpp walk.cpp levels.cpp overdraw.hh walk.hh levels.hh
 	$(HOST_CXX) -std=c++20 -O2 -Wall -o $@ solver.cpp overdraw.cpp walk.cpp levels.cpp
 
